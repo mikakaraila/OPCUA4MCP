@@ -35,7 +35,10 @@ uv run test.py
 
 ## Integration with Claude Desktop
 
-Add following JSON snippet into your mcpServers.
+Look menu:
+File -> Settings  Developer
+
+Add following JSON snippet into your local MCP servers.
 OPCUA4MCP server.py into claude_desktop_config.json file, example:
 
 ```json
@@ -83,10 +86,27 @@ The MCP server provides the following comprehensive tools for using OPC UA Serve
 - **`copy_opcua_value_from_node_to_node`**
 - **`read_history_raw`**
 - **`read_history_at_times`**
-  
+
+## Example prompts
+
+```
+connect to opc.tcp://localhost:53530/OPCUA/SimulationServer
+read node ns=5;s=Double
+write value 2.2 to node ns=5;s=Double data type is Double
+```
+
+```
+Connect to opc.tcp://localhost:53530/OPCUA/SimulationServer
+Read history from node ns=3;i=1002 for the last 2 hours
+read 1 minute average
+visualize data
+```
+
 ### 📬 Contact
- Name: Mika Karaila
- Email: mika.karaila@valmet.com
+
+Name: Mika Karaila
+
+Email: mika.karaila@valmet.com
 
 ## License
 
