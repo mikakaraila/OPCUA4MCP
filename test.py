@@ -1,6 +1,7 @@
 import asyncio
 from fastmcp import Client
 import datetime
+import socket
 
 async def main():
     # Point the client at your server file
@@ -20,7 +21,7 @@ async def main():
         result = await client.call_tool(
             "connect_opcua_server", 
             {"server_id": "Simulation",
-             "server_url": "opc.tcp://GX73364.home:53530/OPCUA/SimulationServer"}
+             "server_url": "opc.tcp://" + socket.gethostname() + ":53530/OPCUA/SimulationServer"}
         )
         print(f"Connect server result: {result.content}")
 
@@ -30,7 +31,7 @@ async def main():
         result = await client.call_tool(
             "connect_opcua_server_username_and_password", 
             {"server_id": "Simulation",
-             "server_url": "opc.tcp://GX73364.home:53530/OPCUA/SimulationServer"}
+             "server_url": "opc.tcp://" + socket.gethostname() + ":53530/OPCUA/SimulationServer"}
         )
         print(f"Connected with USERNAME & PASSWORD server result: {result.content}")
         '''
@@ -40,7 +41,7 @@ async def main():
         result = await client.call_tool(
             "connect_opcua_server_secure", 
             {"server_id": "Simulation",
-             "server_url": "opc.tcp://GX73364.home:53530/OPCUA/SimulationServer"}
+             "server_url": "opc.tcp://" + socket.gethostname() + ":53530/OPCUA/SimulationServer"}
         )
         print(f"Connected server secure result: {result.content}")
         '''
